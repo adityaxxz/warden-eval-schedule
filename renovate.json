@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "forkProcessing": "enabled",
+  "dependencyDashboard": false,
+  "baseBranches": ["eval-base"],
+  "packageRules": [
+    {
+      "description": "Warden practice fork (D-57): only the @actions/core upgrade the maintainer made upstream",
+      "matchPackageNames": ["*"],
+      "enabled": false
+    },
+    {
+      "description": "The exact version the upstream maintainer upgraded to (3.0.1), so the case matches their fix",
+      "matchPackageNames": ["@actions/core"],
+      "enabled": true,
+      "allowedVersions": "3.0.1",
+      "automerge": false
+    }
+  ]
+}
