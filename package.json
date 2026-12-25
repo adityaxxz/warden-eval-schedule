@@ -38,12 +38,12 @@
       "/node_modules/",
       "/dist/"
     ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!@actions/core)"
+    ],
     "transform": {
       "^.+\\.ts$": "ts-jest"
     },
-    "transformIgnorePatterns": [
-      "node_modules/(?!@actions)"
-    ],
     "coverageReporters": [
       "json-summary",
       "text",

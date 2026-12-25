@@ -2,7 +2,7 @@ import { getInput, group, info, setFailed, summary, warning } from "@actions/cor
 import { context, getOctokit } from "@actions/github";
 import { parseDate } from 'chrono-node'
 import { intervalToDuration } from 'date-fns'
-import { randomUUID } from 'crypto'
+import { randomUUID } from 'node:crypto';
 
 interface Input {
   owner: string;
