@@ -38,10 +38,8 @@
       "/node_modules/",
       "/dist/"
     ],
-    "transformIgnorePatterns": [
-      "node_modules/(?!@actions/core)"
-    ],
     "transform": {
+      "/node_modules/.+\\.m?js$": "<rootDir>/jest-esm-transform.cjs",
       "^.+\\.ts$": "ts-jest"
     },
     "coverageReporters": [
@@ -52,10 +50,14 @@
     "collectCoverage": true,
     "collectCoverageFrom": [
       "./src/**"
+    ],
+    "resolver": "<rootDir>/jest-esm-resolver.cjs",
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(\\.pnpm|@actions/core|@actions/exec|@actions/http-client|@actions/io)/)"
     ]
   },
   "dependencies": {
-    "@actions/core": "1.11.1",
+    "@actions/core": "^3.0.0",
     "@actions/github": "^6.0.1",
     "chrono-node": "^2.10.1",
     "date-fns": "^4.4.0"
