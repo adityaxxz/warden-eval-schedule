@@ -1,3 +1,4 @@
+/* eslint-disable */
 // Packages that ship only an ES module have no entry for require(): use their import entry then.
 module.exports = (request, options) => {
   try {
@@ -8,7 +9,7 @@ module.exports = (request, options) => {
         ...options,
         conditions: [...(options.conditions || []), 'import'],
       });
-    } catch {
+    } catch (second) {
       throw error;
     }
   }

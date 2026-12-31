@@ -2,7 +2,7 @@
   "name": "schedule",
   "version": "1.0.0",
   "description": "Schedule GitHub Actions workflows to run at a future date and time",
-  "private": true,
+  "type": "module",
   "scripts": {
     "build": "ncc build src/index.ts -o dist --source-map --license licenses.txt",
     "test": "jest",

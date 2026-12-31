@@ -1,3 +1,4 @@
+/* eslint-disable */
 // Turns the ES-module packages that transformIgnorePatterns lets in into CommonJS.
 const crypto = require('crypto');
 const ts = require('typescript');

@@ -1,4 +1,4 @@
-import * as core from "@actions/core";
+import { getInput, group, info, setFailed, summary, warning } from "@actions/core";
 import { context, getOctokit } from "@actions/github";
 import { parseDate } from 'chrono-node'
 import { intervalToDuration } from 'date-fns'
@@ -68,21 +68,21 @@ export const durationString = (start: Date, end: Date): string => {
 
 const getInputs = (): Input => {
   const result = {} as Input;
-  result.owner = core.getInput("owner");
-  result.repo = core.getInput("repo");
+  result.owner = getInput("owner");
+  result.repo = getInput("repo");
   if (result.repo.includes('/')) {
     result.repo = result.repo.split('/')[1];
   }
-  result.date = core.getInput("date");
-  result.token = core.getInput("github-token");
-  result.waitMs = parseInt(core.getInput("wait-ms"));
-  result.waitDelayMs = parseInt(core.getInput("wait-delay-ms"));
-  result.workflow = core.getInput("workflow");
-  result.ref = core.getInput("ref");
-  result.timezone = core.getInput("timezone");
-  const workflowInputs = core.getInput("inputs");
+  result.date = getInput("date");
+  result.token = getInput("github-token");
+  result.waitMs = parseInt(getInput("wait-ms"));
+  result.waitDelayMs = parseInt(getInput("wait-delay-ms"));
+  result.workflow = getInput("workflow");
+  result.ref = getInput("ref");
+  result.timezone = getInput("timezone");
+  const workflowInputs = getInput("inputs");
   result.inputs = workflowInputs && workflowInputs.trim().length > 0 ? JSON.parse(workflowInputs) : undefined;
-  result.inputsIgnore = core.getInput("inputs-ignore");
+  result.inputsIgnore = getInput("inputs-ignore");
 
   // Validate inputs
   if (result.waitMs < 0) {
